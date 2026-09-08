@@ -1,12 +1,10 @@
-#TODO:
-#Negative functionality for all functions
-#Decimal multiplication
-
-#A helper function for decimal multiplication
+#A helper function for decimal operations
+#Input:Pass as string to maintain trailing zeros, pass as number to ignore zeros
 def numDecimalPlaces(a):
-    # this check prevents numbers like 3.0000 from causing errors
-    if int(float(a)) == float(a):
+    # this check prevents numbers like 3.0000 from causing errors in multiplication
+    if type(a) != str and int(float(a)) == float(a):
         return 0
+    #print(f"{a}a")
     if "." in str(a):
         return subtract(len(str(a)), add(str(a).find("."), 1))
     return 0
@@ -27,6 +25,26 @@ def add(a, b):
         a += 1
     return a
 
+def addDecimal(a, b):
+    a = str(a)
+    b = str(b)
+    if not "." in str(a):
+        a += "."
+    if not "." in str(b):
+        b += "."
+    while numDecimalPlaces(str(a)) < numDecimalPlaces(str(b)):
+        a += "0"
+    while numDecimalPlaces(str(a)) > numDecimalPlaces(str(b)):
+        b += "0"
+    #Save number of decimals
+    numDecimals = numDecimalPlaces(str(a))
+    #Remove decimal points and add
+    a = int(str(a).replace(".", ""))
+    b = int(str(b).replace(".", ""))
+    s = add(a, b)
+    #restore decimal point
+    s = str(s)[0:multiply(numDecimals, -1)] + "." + str(s)[multiply(numDecimals, -1):]
+    return float(s)
 
 def subtract(a, b):
     #Negative subtraction
@@ -38,6 +56,26 @@ def subtract(a, b):
         #     print(a)
     return a
 
+def subtractDecimal(a, b):
+    a = str(a)
+    b = str(b)
+    if not "." in str(a):
+        a += "."
+    if not "." in str(b):
+        b += "."
+    while numDecimalPlaces(str(a)) < numDecimalPlaces(str(b)):
+        a += "0"
+    while numDecimalPlaces(str(a)) > numDecimalPlaces(str(b)):
+        b += "0"
+    #Save number of decimals
+    numDecimals = numDecimalPlaces(str(a))
+    #Remove decimal points and add
+    a = int(str(a).replace(".", ""))
+    b = int(str(b).replace(".", ""))
+    s = subtract(a, b)
+    #restore decimal point
+    s = str(s)[0:multiply(numDecimals, -1)] + "." + str(s)[multiply(numDecimals, -1):]
+    return float(s)
 
 def multiply(a, b):
     p = 0
@@ -63,8 +101,6 @@ def multiplyDecimal(a, b):
     p = str(p)[0:multiply(numDecimals, -1)] + "." + str(p)[multiply(numDecimals, -1):]
     return float(p)
 
-
-
 def divide(a, b):
     if b == 0:
         return "Error - divide by zero"
@@ -80,18 +116,8 @@ def divide(a, b):
         return multiply(q, -1)
     return q
 
-
 def remainder(a, b):
     return int(subtract(a, multiply(b, divide(a, b))))
-
-
-def power(a, b):
-    p = 1
-    for i in range(int(absolute(b))):
-        p = multiplyDecimal(p, a)
-    if(type(a) == int):
-        return int(p)
-    return p
 
 #All non-incremental addition done in this method is string concatenation, not math
 def longDivide(a, b):
@@ -133,20 +159,31 @@ def longDivide(a, b):
         return float(multiplyDecimal(float(result), -1))
     return float(result)
 
+def power(a, b):
+    p = 1
+    for i in range(int(absolute(b))):
+        p = multiplyDecimal(p, a)
+    if(type(a) == int):
+        return int(p)
+    return p
+
+
 
 def main():
-    print(absolute(-3))
     while True:
         print("Select an operation:\n1. Addition\n2. Subtraction\n3. Multiplication\n4. Integer Division")
-        print("5. Remainder Division\n6. Long Division\n7. Exponentiation\n8. Decimal Multiplication")
+        print("5. Remainder Division\n6. Long Division\n7. Exponentiation\n8. Decimal Addition\n9. Decimal Multiplication")
         selection = int(input())
         print("Enter the first number: ", end="")
         num1 = float(input())
 
-        if selection == 1:
+        if selection == 1 or selection == 8:
             print("Enter the second number: ", end="")
-            num2 = int(input())
-            print(f"Output: {add(num1, num2)}", end="")
+            num2 = float(input())
+            if selection == 1:
+                print(f"Output: {add(num1, num2)}", end="")
+            else:
+                print(f"Output: {subtractDecimal(num1, num2)}", end="")
 
         if selection == 2:
             print("Enter the number to be subtracted: ", end="")
@@ -176,7 +213,7 @@ def main():
             else:
                 print(f"Output: 1/{power(num1, num2)}", end="")
         
-        if selection == 8:
+        if selection == 9:
             print("Enter the second number: ", end="")
             num2 = float(input())
             print(f"Output: {multiplyDecimal(num1, num2)}", end="")
