@@ -165,6 +165,8 @@ def power(a, b):
         p = multiplyDecimal(p, a)
     if(type(a) == int):
         return int(p)
+    if b < 0:
+        return longDivide(1, p)
     return p
 
 
@@ -172,28 +174,34 @@ def power(a, b):
 def main():
     while True:
         print("Select an operation:\n1. Addition\n2. Subtraction\n3. Multiplication\n4. Integer Division")
-        print("5. Remainder Division\n6. Long Division\n7. Exponentiation\n8. Decimal Addition\n9. Decimal Multiplication")
+        print("5. Remainder Division\n6. Long Division\n7. Modulus\n8. Exponentiation")
         selection = int(input())
         print("Enter the first number: ", end="")
         num1 = float(input())
 
-        if selection == 1 or selection == 8:
+        if selection == 1:
             print("Enter the second number: ", end="")
             num2 = float(input())
-            if selection == 1:
-                print(f"Output: {add(num1, num2)}", end="")
+            if int(num1) == num1 and int(num2) == num2:
+                print(f"Output: {add(int(num1), int(num2))}", end="")
             else:
-                print(f"Output: {subtractDecimal(num1, num2)}", end="")
+                print(f"Output: {addDecimal(num1, num2)}", end="")
 
         if selection == 2:
             print("Enter the number to be subtracted: ", end="")
-            num2 = int(input())
-            print(f"Output: {subtract(num1, num2)}", end="")
+            num2 = float(input())
+            if int(num1) == num1 and int(num2) == num2:
+                print(f"Output: {subtract(int(num1), int(num2))}", end="")
+            else:
+                print(f"Output: {subtractDecimal(num1, num2)}", end="")
 
         if selection == 3:
             print("Enter the second number: ", end="")
-            num2 = int(input())
-            print(f"Output: {multiply(num1, num2)}", end="")
+            num2 = float(input())
+            if int(num1) == num1 and int(num2) == num2:
+                print(f"Output: {multiply(int(num1), int(num2))}", end="")
+            else:
+                print(f"Output: {multiplyDecimal(num1, num2)}", end="")
 
         if selection >= 4 and selection <= 6:
             print("Enter the divisor: ", end="")
@@ -206,17 +214,14 @@ def main():
                 print(f"Output: {longDivide(num1, num2)}", end="")
 
         if selection == 7:
+            print("Enter the divisor: ", end="")
+            num2 = int(input())
+            print(f"Output: {remainder(num1, num2)}", end="")
+
+        if selection == 8:
             print("Enter the power you want to raise it to: ", end="")
             num2 = int(input())
-            if num2 >= 0:
-                print(f"Output: {power(num1, num2)}", end="")
-            else:
-                print(f"Output: 1/{power(num1, num2)}", end="")
-        
-        if selection == 9:
-            print("Enter the second number: ", end="")
-            num2 = float(input())
-            print(f"Output: {multiplyDecimal(num1, num2)}", end="")
+            print(f"Output: {power(num1, num2)}", end="")
 
         print("\n")
 
