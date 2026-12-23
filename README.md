@@ -1,5 +1,5 @@
 # CavemanCalculator
-The Caveman Calculator was a personal coding challenge I came up for myself: create a functional calendar using no math except += 1 and -= 1. Using these constraints I was able to create the following methods (all bigger math is done using these smaller methods):
+The Caveman Calculator was a personal coding challenge I came up for myself: create a functional calculator using no math except += 1 and -= 1. Using these constraints I was able to create the following methods (all bigger math is done using these smaller methods):
 ### Positive Integer Addition (x + y)
 A straightforward for loop that adds 1 to x y times.
 ### Positive Integer Subtraction (x - y)
